@@ -1,14 +1,248 @@
-
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>Change Calculator</title>
-  </head>
-  <body>
-    <!-- Write your markup here -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Calculator</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
 
-    <!-- Don't forget to add your <script> tag here -->
-
-  </body>
+<body>
+  <!-- Main Container -->
+  <div class="min-h-screen relative overflow-hidden">
+    
+    <!-- WIP Floating bubbles like spongebob screen transition, couldn't get it right, lowkey gave up WIP -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <div class="absolute w-20 h-20 bg-[#FFD700] rounded-full bubble" style="left: 10%; top: 20%;"></div>
+      <div class="absolute w-16 h-16 bg-[#F0E68C] rounded-full bubble" style="left: 80%; top: 40%;"></div>
+      <div class="absolute w-24 h-24 bg-[#FFD700] rounded-full bubble" style="left: 30%; top: 70%;"></div>
+      <div class="absolute w-14 h-14 bg-[#F0E68C] rounded-full bubble" style="left: 70%; top: 80%;"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="bg-[#FFD700] shadow-2xl border-b-4 border-[#B8860B] relative">
+      <div class="max-w-7xl mx-auto px-8 py-8">
+        <div class="flex items-center justify-center">
+          <i class="fa-solid fa-money-bills text-6xl text-[#228B22] mr-6 float-animate"></i>
+          <div class="text-center">
+            <h1 class="text-6xl text-[#228B22] mb-2 font-bold">Change Calculator</h1>
+          </div>
+          <i class="fa-solid fa-piggy-bank text-6xl text-[#FF69B4] ml-6 float-animate"></i>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="relative z-10 py-12">
+      <div class="max-w-7xl mx-auto px-8">
+        
+        <!-- Calculator Input Section -->
+        <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-[#FFD700] p-10 mb-12">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            
+            <!-- Left Side: Input Fields -->
+            <div class="space-y-6">
+              <div>
+                <label for="amount-due" class="block text-xl mb-3 text-[#8B4513] font-bold">Total Amount:</label>
+                <input 
+                  id="amount-due" 
+                  type="number" 
+                  step="0.01" 
+                  placeholder="$0.00" 
+                  class="w-full px-6 py-4 text-2xl border-4 border-[#FFD700] rounded-2xl focus:outline-none focus:ring-4 focus:ring-[#FFD700] bg-white shadow-lg font-bold text-[#8B4513]" 
+                />
+              </div>
+              
+              <!-- Amount Paid Input -->
+              <div>
+                <label for="amount-received" class="block text-xl mb-3 text-[#8B4513] font-bold">Amount Paid:</label>
+                <input 
+                  id="amount-received" 
+                  type="number" 
+                  step="0.01" 
+                  placeholder="$0.00" 
+                  class="w-full px-6 py-4 text-2xl border-4 border-[#FFD700] rounded-2xl focus:outline-none focus:ring-4 focus:ring-[#FFD700] bg-white shadow-lg font-bold text-[#8B4513]" 
+                />
+              </div>
+              
+              <!-- Calculate Button -->
+              <button 
+                id="calculate-change" 
+                class="w-full bg-gradient-to-r from-[#32CD32] to-[#228B22] text-white text-2xl py-5 px-8 rounded-2xl hover:from-[#228B22] hover:to-[#006400] transition-all shadow-xl border-4 border-white hover:scale-105 transform font-bold">
+                <i class="fa-solid fa-calculator mr-3"></i>Calculate Change
+              </button>
+            </div>
+            
+            <!-- Right Side: Change Display -->
+            <div class="bg-gradient-to-br from-[#FFD700] to-[#FFA500] rounded-3xl p-8 flex items-center justify-center shadow-2xl border-4 border-white">
+              <div class="text-center">
+                <div class="text-2xl text-white mb-3 font-bold">Your Change:</div>
+                <div class="flex items-baseline justify-center">
+                  <span class="text-8xl text-white counter-roll font-bold">$</span>
+                  <p id="dollars-output" class="text-8xl text-white counter-roll font-bold">0</p>
+                  <p id="cents-output" class="text-5xl text-white/90 counter-roll font-bold">.00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Results Section: Bills and Coins Breakdown -->
+        <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-[#FFD700] p-10">
+          <h2 class="text-4xl text-center text-[#8B0000] mb-10 font-bold">
+            <i class="fa-solid fa-hand-holding-dollar mr-3 text-[#228B22]"></i>
+            Change Breakdown
+          </h2>
+          
+          <div class="space-y-12">
+            <!-- Paper Bills Section -->
+            <div>
+              <h3 class="text-xl text-[#8B0000] mb-4 flex items-center gap-3 font-bold">
+                <i class="fa-solid fa-money-bill-wave text-[#228B22]"></i>
+                Paper Bills
+              </h3>
+              
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- $20 Bill -->
+                <div id="bill-20" class="bill-card bill-20">
+                  <div>
+                    <img src="Images/bill-20.jpg" alt="$20" class="bill-img">
+                  </div>
+                  <div>
+                    <div></div>
+                    <div>
+                      <div class="count">0</div>
+                      <div class="label">bills</div>
+                    </div>
+                  </div>
+                  <div class="value-row">
+                    <span class="value-label">Value</span>
+                    <span class="value-amount">$0.00</span>
+                  </div>
+                </div>
+                
+                <!-- $10 Bill -->
+                <div id="bill-10" class="bill-card bill-10">
+                  <div>
+                    <img src="Images/bill-10.png" alt="$10" class="bill-img">
+                  </div>
+                  <div>
+                    <div></div>
+                    <div>
+                      <div class="count">0</div>
+                      <div class="label">bills</div>
+                    </div>
+                  </div>
+                  <div class="value-row">
+                    <span class="value-label">Value</span>
+                    <span class="value-amount">$0.00</span>
+                  </div>
+                </div>
+                
+                <!-- $5 Bill -->
+                <div id="bill-5" class="bill-card bill-5">
+                  <div>
+                    <img src="Images/bill-5.png" alt="$5" class="bill-img">
+                  </div>
+                  <div>
+                    <div></div>
+                    <div>
+                      <div class="count">0</div>
+                      <div class="label">bills</div>
+                    </div>
+                  </div>
+                  <div class="value-row">
+                    <span class="value-label">Value</span>
+                    <span class="value-amount">$0.00</span>
+                  </div>
+                </div>
+                
+                <!-- $1 Bill -->
+                <div id="bill-1" class="bill-card bill-1">
+                  <div>
+                    <img src="Images/bill-1.png" alt="$1" class="bill-img">
+                  </div>
+                  <div>
+                    <div></div>
+                    <div>
+                      <div class="count">0</div>
+                      <div class="label">bills</div>
+                    </div>
+                  </div>
+                  <div class="value-row">
+                    <span class="value-label">Value</span>
+                    <span class="value-amount">$0.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Coins Section -->
+            <div>
+              <h3 class="text-xl text-[#8B0000] mb-4 flex items-center gap-3 font-bold">
+                <i class="fa-solid fa-coins text-[#FFD700]"></i>
+                Shiny Coins
+              </h3>
+              
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Quarter -->
+                <div id="coin-quarter" class="coin-card coin-quarter">
+                  <div class="coin-image-wrapper">
+                    <img src="Images/coin-quarter.png" alt="Quarter" class="coin-img">
+                  </div>
+                  <div class="coin-name">Quarter</div>
+                  <p id="quarters-output" class="coin-count">0</p>
+                  <div class="coin-value">0.00</div>
+                </div>
+                
+                <!-- Dime -->
+                <div id="coin-dime" class="coin-card coin-dime">
+                  <div class="coin-image-wrapper">
+                    <img src="Images/coin-dime.png" alt="Dime" class="coin-img">
+                  </div>
+                  <div class="coin-name">Dime</div>
+                  <p id="dimes-output" class="coin-count">0</p>
+                  <div class="coin-value">0.00</div>
+                </div>
+                
+                <!-- Nickel -->
+                <div id="coin-nickel" class="coin-card coin-nickel">
+                  <div class="coin-image-wrapper">
+                    <img src="Images/coin-nickel.jpg" alt="Nickel" class="coin-img">
+                  </div>
+                  <div class="coin-name">Nickel</div>
+                  <p id="nickels-output" class="coin-count">0</p>
+                  <div class="coin-value">0.00</div>
+                </div>
+                
+                <!-- Penny -->
+                <div id="coin-penny" class="coin-card coin-penny">
+                  <div class="coin-image-wrapper">
+                    <img src="Images/coin-penny.png" alt="Penny" class="coin-img">
+                  </div>
+                  <div class="coin-name">Penny</div>
+                  <p id="pennies-output" class="coin-count">0</p>
+                  <div class="coin-value">0.00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-[#FFD700] border-t-4 border-[#B8860B] mt-16 py-8">
+      <div class="max-w-7xl mx-auto px-8 text-center"></div>
+    </footer>
+  </div>
+  
+  <!-- Custom JavaScript -->
+  <script src="main.js"></script>
+</body>
 </html>

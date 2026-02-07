@@ -1,0 +1,272 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url('Images/bg.gif'); /* WHY YOU NO WORK!?!?!?! */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Hide Scrollbars */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Floating Animation - for icons that bob up and down */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Bubble Rise Animation - for background bubbles */
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0px) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Bounce In Animation - for coins and bills when results appear */
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bg-overlay {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(2px);
+}
+
+/* Apply floating animation */
+.float-animate {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Apply bubble animation */
+.bubble {
+  animation: bubble-rise 4s ease-in-out infinite;
+}
+
+/* Smooth counter roll animation */
+.counter-roll {
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth transitions for coins and bills */
+.coin-animate {
+  transition: all 0.3s ease;
+}
+
+/* Images for bills and coins */
+.bill-img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.coin-img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.border-3 {
+  border-width: 3px;
+}
+
+/* Bill Card Styles */
+.bill-card {
+  background: linear-gradient(to bottom right, white, #FFFACD);
+  border: 3px solid;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bill-card > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8rem;
+  height: 6rem;
+  border: 2px solid white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.bill-card > div:nth-child(2) {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.bill-card .count {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #8B0000;
+}
+
+.bill-card .label {
+  font-size: 0.875rem;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.bill-card .value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  gap: 1rem;
+}
+
+.bill-card .value-label {
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.bill-card .value-amount {
+  font-weight: bold;
+  color: #8B0000;
+  font-size: 1.125rem;
+}
+
+/* Bill denomination colors */
+.bill-20 {
+  border-color: #228B22;
+}
+
+.bill-10 {
+  border-color: #FF8C00;
+}
+
+.bill-5 {
+  border-color: #9370DB;
+}
+
+.bill-1 {
+  border-color: #00CED1;
+}
+
+/* Coin Card Styles */
+.coin-card {
+  background: linear-gradient(to bottom right, white, #FFFACD);
+  border: 3px solid;
+  border-radius: 1rem;
+  padding: 1rem;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.coin-card .coin-image-wrapper {
+  width: 5rem;
+  height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border: 4px solid #FFD700;
+  border-radius: 50%;
+}
+
+.coin-card .coin-name {
+  font-size: 0.875rem;
+  font-weight: bold;
+  color: #8B4513;
+  margin-bottom: 0.25rem;
+}
+
+.coin-card .coin-count {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #8B0000;
+  margin-bottom: 0.25rem;
+}
+
+.coin-card .coin-value {
+  font-size: 0.875rem;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+/* Coin denomination colors */
+.coin-quarter {
+  border-color: #C0C0C0;
+}
+
+.coin-dime {
+  border-color: #B0C4DE;
+}
+
+.coin-nickel {
+  border-color: #D3D3D3;
+}
+
+.coin-penny {
+  border-color: #CD853F;
+}
+
+/* Main title uses "Luckiest Guy" font */
+h1 {
+  font-family: "Luckiest Guy", cursive;
+  text-shadow: rgb(255, 215, 0) 3px 3px 0px;
+}
+
+/* Subtitle uses "Luckiest Guy" font */
+header p {
+  font-family: "Luckiest Guy", cursive;
+  text-shadow: rgb(255, 215, 0) 2px 2px 0px;
+}
+
+/* All other text uses "Patrick Hand" font */
+label,
+input,
+button,
+.text-sm,
+.text-xl,
+.text-2xl,
+.text-3xl,
+.text-4xl {
+  font-family: "Patrick Hand", cursive;
+}
+
+/* On small screens, change 4-column grid to 2-column */
+@media (max-width: 768px) {
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
